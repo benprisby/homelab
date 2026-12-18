@@ -49,6 +49,14 @@ http:
         certResolver: cloudflare
       service: laserprinter
 
+    musicassistant:
+      rule: "Host(`musicassistant.eastie.boston`)"
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: cloudflare
+      service: musicassistant
+
     networkoptimizer:
       rule: "Host(`networkoptimizer.eastie.boston`)"
       entryPoints:
@@ -128,6 +136,11 @@ http:
         serversTransport: insecure-skip-verify
         servers:
           - url: "https://10.20.10.20:443"
+
+    musicassistant:
+      loadBalancer:
+        servers:
+          - url: "http://10.20.0.15:8095"
 
     networkoptimizer:
       loadBalancer:
