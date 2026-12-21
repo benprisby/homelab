@@ -35,9 +35,11 @@
   ansible.builtin.template:
     src: "{{ item.src }}"
     dest: "{{ docker_projects_path }}/{{ item.path | splitext | first }}"
-    owner: "{{ ansible_user }}"
-    group: "{{ ansible_user }}"
-    mode: "0644"
+    owner: "{{ docker_services_template_attr.owner | default(ansible_user) }}"
+    group: "{{ docker_services_template_attr.group | default(ansible_user) }}"
+    mode: "{{ docker_services_template_attr.mode | default('0644') }}"
+  vars:
+    docker_services_template_attr: "{{ docker_services_template_attrs[item.path] | default({}) }}"
   with_community.general.filetree: "templates/"
   when:
     - item.state == "file"

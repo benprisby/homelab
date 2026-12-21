@@ -1,0 +1,8 @@
+---
+# Ownership and mode overrides for templates whose service rewrites them on every start.
+# Matching what the service writes keeps redeploys from reporting drift and restarting it.
+docker_services_template_attrs:
+  adguard/config/AdGuardHome.yaml.j2:
+    owner: root
+    group: root
+    mode: "0600"
