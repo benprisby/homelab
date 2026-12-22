@@ -1,7 +1,7 @@
 ---
 services:
   kiwix-serve:
-    image: ghcr.io/kiwix/kiwix-serve:3.8.2
+    image: ghcr.io/kiwix/kiwix-serve:4.0.0
     container_name: kiwix-serve
     restart: unless-stopped
     volumes:
