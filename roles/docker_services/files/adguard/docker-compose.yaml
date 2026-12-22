@@ -1,7 +1,7 @@
 ---
 services:
   adguard-home:
-    image: adguard/adguardhome:v1.0.2
+    image: adguard/adguardhome:v1.0.3
     container_name: adguard-home
     restart: always
     network_mode: host
