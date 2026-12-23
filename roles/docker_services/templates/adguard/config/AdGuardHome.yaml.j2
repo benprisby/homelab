@@ -45,10 +45,8 @@ dns:
     - hostname.bind
   bogus_nxdomain: []
   bootstrap_dns:
-    - 9.9.9.10
-    - 149.112.112.10
-    - 2620:fe::10
-    - 2620:fe::fe:10
+    - 1.1.1.1
+    - 1.0.0.1
   disallowed_clients: []
   fallback_dns: []
   ipset: []
@@ -60,8 +58,8 @@ dns:
   fastest_timeout: 1s
   upstream_timeout: 10s
   max_goroutines: 300
-  ratelimit_subnet_len_ipv4: 24
-  ratelimit_subnet_len_ipv6: 56
+  ratelimit_subnet_len_ipv4: 32
+  ratelimit_subnet_len_ipv6: 128
   cache_ttl_max: 0
   cache_ttl_min: 0
   cache_size: 4194304
@@ -71,7 +69,7 @@ dns:
   anonymize_client_ip: false
   bootstrap_prefer_ipv6: true
   cache_enabled: true
-  cache_optimistic: false
+  cache_optimistic: true
   enable_dnssec: false
   handle_ddr: true
   hostsfile_enabled: true
@@ -126,16 +124,18 @@ filters:
     url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/tif.txt
     name: HaGeZi Threat Intelligence Feed
     id: 1720120509
-  - enabled: false
-    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh-vpn-proxy-bypass.txt
-    name: HaGeZi DNS Bypass Prevention
-    id: 1720120510
+  - enabled: true
+    url: https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/doh.txt
+    name: HaGeZi Encrypted DNS Bypass
+    id: 1720120511
   - enabled: true
     url: https://raw.githubusercontent.com/StevenBlack/hosts/master/alternates/porn-only/hosts
     name: Steven Black's List (Porn Only)
     id: 1720120507
 whitelist_filters: []
-user_rules: []
+user_rules:
+  - '||mask.icloud.com^$dnsrewrite=NXDOMAIN;;'
+  - '||mask-h2.icloud.com^$dnsrewrite=NXDOMAIN;;'
 dhcp:
   dhcpv4:
     gateway_ip: ""
@@ -248,7 +248,7 @@ clients:
       parental_enabled: false
       safebrowsing_enabled: false
       upstreams_cache_enabled: false
-      use_global_blocked_services: false
+      use_global_blocked_services: true
       use_global_settings: true
     - blocked_services:
         schedule:
@@ -277,7 +277,7 @@ clients:
       parental_enabled: false
       safebrowsing_enabled: false
       upstreams_cache_enabled: false
-      use_global_blocked_services: false
+      use_global_blocked_services: true
       use_global_settings: true
     - blocked_services:
         schedule:
@@ -306,7 +306,7 @@ clients:
       parental_enabled: false
       safebrowsing_enabled: false
       upstreams_cache_enabled: false
-      use_global_blocked_services: false
+      use_global_blocked_services: true
       use_global_settings: true
     - blocked_services:
         schedule:
@@ -335,7 +335,7 @@ clients:
       parental_enabled: false
       safebrowsing_enabled: false
       upstreams_cache_enabled: false
-      use_global_blocked_services: false
+      use_global_blocked_services: true
       use_global_settings: true
     - blocked_services:
         schedule:
@@ -364,7 +364,7 @@ clients:
       parental_enabled: false
       safebrowsing_enabled: false
       upstreams_cache_enabled: false
-      use_global_blocked_services: false
+      use_global_blocked_services: true
       use_global_settings: true
 log:
   file: ""
